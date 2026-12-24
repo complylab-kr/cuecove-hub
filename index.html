@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuecove Studio — Focused software tools, add-ons, and workflow templates for small teams</title>
+<meta name="description" content="Cuecove Studio is an independent software studio building focused tools, add-ons, and workflow templates for small teams: DocuGrid, POHatch, Cue — Actor Casting Site, and Awarded.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237a6bf6'/%3E%3Cstop offset='1' stop-color='%233a2ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='url(%23g)'/%3E%3Cpath d='M28.5 13.2a10 10 0 1 0 0 13.6' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/%3E%3Crect x='25' y='17.2' width='6' height='6' rx='1.6' fill='%23f6b02c'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0e1a; --bg-soft:#111526;
+    --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.028);
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    --ink:#f3f4fb; --ink-2:#c5cae0; --muted:#9098b6;
+    --brand:#7a6bf6; --brand-2:#4b3fc4; --brand-soft:rgba(122,107,246,.16);
+    --amber:#f6b02c; --amber-soft:rgba(246,176,44,.13);
+    --radius:18px; --max:1120px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);line-height:1.62;font-size:16px;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(980px 560px at 88% -12%, rgba(122,107,246,.24), transparent 62%),
+      radial-gradient(760px 460px at -10% 12%, rgba(246,176,44,.075), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,14,26,.78);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:720;letter-spacing:-.015em;font-size:1.06rem;white-space:nowrap}
+  .brand .mark{width:34px;height:34px;flex:0 0 auto;border-radius:9px;box-shadow:0 6px 18px rgba(74,63,196,.35)}
+  nav.top{display:flex;align-items:center;gap:6px}
+  nav.top a{
+    text-decoration:none;color:var(--ink-2);font-size:.92rem;font-weight:560;
+    padding:8px 13px;border-radius:9px;transition:background .15s,color .15s;
+  }
+  nav.top a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  nav.top a.cta{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));margin-left:6px;box-shadow:0 6px 18px rgba(74,63,196,.3)}
+  nav.top a.cta:hover{filter:brightness(1.08)}
+  @media (max-width:640px){
+    nav.top a:not(.cta){display:none}
+    header.site .bar{height:60px}
+    .brand{font-size:1rem}
+  }
+
+  /* ---------- hero ---------- */
+  section{scroll-margin-top:84px}
+  .hero{padding:78px 0 58px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:.78rem;font-weight:660;letter-spacing:.11em;text-transform:uppercase;
+    color:#c9c2ff;background:var(--brand-soft);border:1px solid rgba(122,107,246,.36);
+    padding:6px 13px;border-radius:999px;margin:0 0 22px;
+  }
+  .eyebrow .spark{width:7px;height:7px;border-radius:2px;background:var(--amber);display:inline-block}
+  h1{
+    margin:0 0 20px;max-width:19ch;
+    font-size:clamp(2.1rem,5vw,3.45rem);line-height:1.09;letter-spacing:-.032em;font-weight:780;
+    background:linear-gradient(96deg,#ffffff 0%,#e4e0ff 58%,#b9adff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{max-width:62ch;font-size:clamp(1.02rem,1.6vw,1.16rem);color:var(--ink-2);margin:0 0 30px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;font-size:.96rem;
+    padding:12px 20px;border-radius:12px;border:1px solid transparent;transition:transform .12s,filter .15s,background .15s,border-color .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 10px 28px rgba(74,63,196,.36)}
+  .btn.primary:hover{filter:brightness(1.09)}
+  .btn.ghost{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{background:rgba(255,255,255,.07)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;padding:0;list-style:none;color:var(--muted);font-size:.88rem}
+  .hero-meta li{display:flex;align-items:center;gap:8px}
+  .hero-meta li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px rgba(122,107,246,.2)}
+
+  /* ---------- section heads ---------- */
+  .sec{padding:44px 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px;margin-bottom:26px}
+  h2{margin:0;font-size:clamp(1.45rem,2.6vw,1.95rem);letter-spacing:-.025em;line-height:1.18;font-weight:740}
+  .sec-head p{margin:0;max-width:56ch;color:var(--muted);font-size:.95rem}
+  .rule-line{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0));margin:0 0 26px}
+
+  /* ---------- products ---------- */
+  .grid-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media (max-width:780px){.grid-products{grid-template-columns:1fr}}
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 20px;
+    transition:border-color .18s,transform .18s,box-shadow .18s;
+  }
+  .card:hover{border-color:rgba(122,107,246,.45);transform:translateY(-2px);box-shadow:0 16px 40px rgba(4,6,18,.45)}
+  .card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .tag{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.02);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    font-size:.76rem;font-weight:650;letter-spacing:-.005em;
+    padding:5px 11px;border-radius:999px;border:1px solid transparent;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .badge.review{color:#ffd27a;background:var(--amber-soft);border-color:rgba(246,176,44,.34)}
+  .badge.review .dot{background:var(--amber);box-shadow:0 0 0 3px rgba(246,176,44,.18)}
+  .badge.soon{color:#cfc9ff;background:var(--brand-soft);border-color:rgba(122,107,246,.4)}
+  .badge.soon .dot{background:var(--brand);box-shadow:0 0 0 3px rgba(122,107,246,.2)}
+  .card-title{display:flex;align-items:center;gap:13px;margin:0 0 10px}
+  .card-title img{width:46px;height:46px;border-radius:11px;flex:0 0 auto;box-shadow:0 6px 16px rgba(11,8,40,.5)}
+  .card-title h3{margin:0;font-size:1.26rem;letter-spacing:-.02em;line-height:1.2;font-weight:720}
+  .card-title .sub{display:block;font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .card p.desc{margin:0 0 14px;color:var(--ink-2);font-size:.95rem}
+  .card .note{
+    margin:0 0 18px;padding:2px 0 2px 11px;border-left:2px solid rgba(255,255,255,.13);
+    font-size:.83rem;color:var(--muted);line-height:1.5;
+  }
+  .card .link{
+    margin-top:auto;display:inline-flex;align-items:center;gap:6px;
+    color:#b7adff;font-weight:620;font-size:.91rem;text-decoration:none;width:fit-content;
+    border-bottom:1px solid transparent;padding-bottom:1px;
+  }
+  .card .link:hover{color:#fff;border-bottom-color:rgba(183,173,255,.55)}
+  .card .link .arrow{transition:transform .15s}
+  .card .link:hover .arrow{transform:translateX(3px)}
+  .card .nolink{color:var(--muted);font-size:.84rem;margin-top:auto}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .pillar{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
+  .pillar .num{font-family:var(--mono);font-size:.76rem;color:var(--amber);letter-spacing:.06em;margin-bottom:10px}
+  .pillar h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.015em;font-weight:700}
+  .pillar p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+  /* ---------- contact ---------- */
+  .contact-band{
+    margin:34px 0 8px;padding:34px;border-radius:22px;border:1px solid rgba(122,107,246,.3);
+    background:
+      radial-gradient(520px 260px at 100% 0%, rgba(246,176,44,.14), transparent 60%),
+      linear-gradient(135deg, rgba(122,107,246,.22), rgba(75,63,196,.14) 55%, rgba(20,24,44,.6));
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 34px;
+  }
+  .contact-band h2{margin:0 0 6px}
+  .contact-band p{margin:0;color:var(--ink-2);max-width:54ch;font-size:.95rem}
+  .mail{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;
+    color:#fff;background:rgba(11,14,26,.62);border:1px solid var(--line-2);
+    padding:13px 19px;border-radius:12px;font-size:.95rem;word-break:break-word;transition:border-color .15s,background .15s;
+  }
+  .mail:hover{border-color:var(--amber);background:rgba(11,14,26,.82)}
+  .mail svg{flex:0 0 auto}
+
+  /* ---------- footer ---------- */
+  footer.site{margin-top:46px;border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:.84rem}
+  footer.site .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-bottom:12px}
+  footer.site .who{color:var(--ink-2);font-weight:600}
+  footer.site .legal{max-width:88ch;line-height:1.65;margin:0}
+  footer.site .links{display:flex;flex-wrap:wrap;gap:8px 18px}
+  footer.site a{color:#b7adff;text-decoration:none}
+  footer.site a:hover{text-decoration:underline}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Cuecove Studio home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7a6bf6"/>
+            <stop offset="1" stop-color="#3a2ea8"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11" fill="url(#cg)"/>
+        <path d="M28.5 13.2a10 10 0 1 0 0 13.6" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+        <rect x="25" y="17.2" width="6" height="6" rx="1.6" fill="#f6b02c"/>
+      </svg>
+      Cuecove Studio
+    </a>
+    <nav class="top" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="mailto:cuecove.studio@gmail.com">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="spark" aria-hidden="true"></span>Independent software studio</p>
+      <h1>Focused software tools, add-ons, and workflow templates for small teams.</h1>
+      <p class="lead">Cuecove Studio builds narrow, practical products that take repetitive work out of the business tools small teams already use — spreadsheets, storefronts, casting sites, and contract desks. Each one does a single job, and says plainly where it stands.</p>
+      <div class="actions">
+        <a class="btn primary" href="#products">See the products <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#contact">Talk to us</a>
+      </div>
+      <ul class="hero-meta" aria-label="At a glance">
+        <li>4 products in the studio</li>
+        <li>Built for Google Sheets™, Shopify, Framer, and Notion</li>
+        <li>No tracking scripts on this page</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Products</h2>
+        <p>Every product below shows its real stage. A product is marked available only after its platform listing has been approved.</p>
+      </div>
+      <div class="rule-line" aria-hidden="true"></div>
+      <div class="grid-products">
+
+        <article class="card" id="docugrid">
+          <div class="card-top">
+            <span class="tag">Google Sheets™ add-on</span>
+            <span class="badge review"><span class="dot" aria-hidden="true"></span>In review</span>
+          </div>
+          <div class="card-title">
+            <img src="docugrid-logo-b-120.png" alt="DocuGrid logo" width="46" height="46">
+            <h3>DocuGrid<span class="sub">Digital bank statements &amp; PDF invoices to Google Sheets™</span></h3>
+          </div>
+          <p class="desc">Turns the digital bank statements and PDF invoices you receive every month into clean rows in your Google Sheets™ spreadsheet — preview first, drop columns, rename headers, insert into a new sheet, and undo with one click. Files are processed inside your own Google account.</p>
+          <p class="note">OAuth verification is under review (submitted December 24, 2026). The Google Workspace™ Marketplace listing will be resubmitted once verification is approved.</p>
+          <a class="link" href="https://docugrid.cuecovestudio.com/" target="_blank" rel="noopener">Visit docugrid.cuecovestudio.com <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card" id="pohatch">
+          <div class="card-top">
+            <span class="tag">Shopify app</span>
+            <span class="badge review"><span class="dot" aria-hidden="true"></span>In Shopify App Store review</span>
+          </div>
+          <div class="card-title">
+            <h3>POHatch<span class="sub">B2B purchase orders to draft orders for Shopify</span></h3>
+          </div>
+          <p class="desc">Reads buyer emails, PDF text, and CSV purchase orders — including Korean, Japanese, and Chinese POs — and turns them into review-ready Shopify draft orders in one paste. Built for B2B merchants who still receive purchase orders as documents.</p>
+          <p class="note">Submitted to the Shopify App Store for review on December 22, 2026 (reference 164104). The live in-browser demo is open now.</p>
+          <a class="link" href="https://complylab-kr.github.io/pohatch/" target="_blank" rel="noopener">Open the live demo <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card" id="cue">
+          <div class="card-top">
+            <span class="tag">Framer template</span>
+            <span class="badge soon"><span class="dot" aria-hidden="true"></span>Launching soon</span>
+          </div>
+          <div class="card-title">
+            <h3>Cue — Actor Casting Site<span class="sub">Premium website template for actors</span></h3>
+          </div>
+          <p class="desc">A complete casting-ready personal website template: reel, headshots, credits, and casting inquiries, with a CMS that updates from one place. Six included Agent skills and a matching free Actor CV template round out the pack.</p>
+          <p class="note">Framer Marketplace launch is set for late December 2026. The live template preview is open now.</p>
+          <a class="link" href="https://cuecove.framer.website/" target="_blank" rel="noopener">Preview the template <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card" id="awarded">
+          <div class="card-top">
+            <span class="tag">Notion template</span>
+            <span class="badge review"><span class="dot" aria-hidden="true"></span>In Notion Marketplace review</span>
+          </div>
+          <div class="card-title">
+            <h3>Awarded — Post-Award Contract Desk<span class="sub">Contract administration after the award</span></h3>
+          </div>
+          <p class="desc">A Notion workspace for the work that starts after a government contract is awarded: deliverables, option years, modifications, invoices, and CPARS evidence in one connected desk, with dashboards and checklists built in.</p>
+          <p class="note">Submitted to the Notion Marketplace on December 21, 2026. No public listing link yet.</p>
+          <a class="link" href="mailto:cuecove.studio@gmail.com?subject=Awarded%20—%20Post-Award%20Contract%20Desk">Ask about early access <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How we build</h2>
+        <p>Three habits that shape every product that leaves the studio.</p>
+      </div>
+      <div class="rule-line" aria-hidden="true"></div>
+      <div class="about-grid">
+        <div class="pillar">
+          <div class="num">01</div>
+          <h3>One workflow, done properly</h3>
+          <p>Each product solves a single repetitive task end to end — instead of growing into a sprawling platform you have to learn.</p>
+        </div>
+        <div class="pillar">
+          <div class="num">02</div>
+          <h3>Inside the tools you already use</h3>
+          <p>Add-ons and templates that live in Google Sheets™, Shopify, Framer, and Notion, so your team has nothing new to migrate to.</p>
+        </div>
+        <div class="pillar">
+          <div class="num">03</div>
+          <h3>Plain status, no hype</h3>
+          <p>Live, in review, or launching soon — every product says exactly where it stands, and nothing is marked available before it is.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <div>
+          <h2>Talk to us</h2>
+          <p>Questions, bug reports, or an early-access request? Email the studio and a real person replies.</p>
+        </div>
+        <a class="mail" href="mailto:cuecove.studio@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          cuecove.studio@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <span class="who">© 2026 Cuecove Studio</span>
+      <span class="links">
+        <a href="#products">Products</a>
+        <a href="mailto:cuecove.studio@gmail.com">Contact</a>
+        <a href="https://docugrid.cuecovestudio.com/" target="_blank" rel="noopener">DocuGrid</a>
+        <a href="https://complylab-kr.github.io/pohatch/" target="_blank" rel="noopener">POHatch</a>
+      </span>
+    </div>
+    <p class="legal">© 2026 Cuecove Studio. Google Sheets™, Google Drive™, and Google Workspace™ are trademarks of Google LLC. Shopify and Notion are trademarks of their respective owners.</p>
+  </div>
+</footer>
+
+</body>
+</html>
